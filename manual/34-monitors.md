@@ -33,6 +33,16 @@ omarchy display text size 14
 
 That takes a pixel size between 9 and 20, and moves the Omarchy shell, GTK applications, and your terminal together, so the whole desktop stays in proportion. Run it without an argument to see where you're at, and `omarchy display text size reset` to go back to the default. Foot is the one straggler: it has no way to reload its config, so running terminals keep their old size until you open a new one.
 
+### Making the mouse cursor bigger or smaller
+
+Pick a size under _Appearance > Cursor Size_ in the Omarchy menu, or set any size from 16 to 128 yourself:
+
+```
+omarchy display cursor size 40
+```
+
+The size stays after you log out. A cursor theme only comes in a few sizes, so you get the one closest to what you asked for. Apps that were already open may keep the old size until you reopen them. `omarchy display cursor size reset` goes back to the default of 24.
+
 ### Controlling brightness
 
 Monitor brightness is controlled by the dedicated function keys for brightness up/down. Hold `Shift` while pressing them to go to maximum or minimum brightness. The keys control the display you're focused on, so external monitors are adjusted the same way as the laptop screen, either through a kernel backlight the monitor exposes or over DDC/CI (the standard for controlling a monitor over its cable).

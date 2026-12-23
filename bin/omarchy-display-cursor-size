@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# omarchy:summary=Show or set the mouse cursor size
+# omarchy:args=[size|reset]
+# omarchy:examples=omarchy display cursor size | omarchy display cursor size 32 | omarchy display cursor size reset
+
+MIN=16
+MAX=128
+DEFAULT=24
+
+TOGGLE="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/toggles/hypr/cursor-size.lua"
+
+if (( $# == 0 )); then
+  size=$(sed -n 's/^hl.env("XCURSOR_SIZE", "\([0-9]*\)")$/\1/p' "$TOGGLE" 2>/dev/null)
+  echo "${size:-$DEFAULT}"
+  exit 0
+fi
+
+size=$1
+[[ $size == "reset" ]] && size=$DEFAULT
+
+if ! [[ $size =~ ^[1-9][0-9]{1,2}$ ]] || ! (( size >= MIN && size <= MAX )); then
+  echo "Usage: omarchy-display-cursor-size [size|reset]" >&2
+  echo "Size must be a whole number from $MIN to $MAX (px)." >&2
+  exit 1
+fi
+
+if (( size == DEFAULT )); then
+  rm -f "$TOGGLE" || exit 1
+else
+  mkdir -p "${TOGGLE%/*}" || exit 1
+  printf 'hl.env("%s", "%s")\n' XCURSOR_SIZE "$size" HYPRCURSOR_SIZE "$size" >"$TOGGLE" || exit 1
+fi
+
+gsettings set org.gnome.desktop.interface cursor-size "$size" || true
+
+if [[ -n $HYPRLAND_INSTANCE_SIGNATURE ]]; then
+  hyprctl setcursor "" "$size" >/dev/null
+
+  source omarchy-locale-session
+  apply_session_env "XCURSOR_SIZE=$size" "HYPRCURSOR_SIZE=$size"
+fi
