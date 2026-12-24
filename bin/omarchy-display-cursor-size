@@ -34,9 +34,11 @@ fi
 
 gsettings set org.gnome.desktop.interface cursor-size "$size" || true
 
-if [[ -n $HYPRLAND_INSTANCE_SIGNATURE ]]; then
-  hyprctl setcursor "" "$size" >/dev/null
+status=0
+[[ -z $HYPRLAND_INSTANCE_SIGNATURE ]] || hyprctl setcursor "" "$size" >/dev/null || status=1
+XCURSOR_SIZE="$size" omarchy-theme-set-cursors || status=1
 
-  source omarchy-locale-session
-  apply_session_env "XCURSOR_SIZE=$size" "HYPRCURSOR_SIZE=$size"
-fi
+source omarchy-locale-session
+apply_session_env "XCURSOR_SIZE=$size" "HYPRCURSOR_SIZE=$size"
+
+exit $status

@@ -157,6 +157,11 @@ for route in "hyprctl setcursor $theme 32" "gsettings set org.gnome.desktop.inte
   grep -Fq "$route" "$HOME/calls" || fail "$route"
 done
 grep -q "^systemd-run .* $theme$" "$HOME/calls" || fail "launcher refreshes inherited theme"
+HYPRLAND_INSTANCE_SIGNATURE="" omarchy-display-cursor-size 48
+: >"$HOME/calls"
+OMARCHY_THEME_HEADLESS=0 HYPRLAND_INSTANCE_SIGNATURE=stub DBUS_SESSION_BUS_ADDRESS=stub XCURSOR_SIZE=24 omarchy-theme-set-cursors
+grep -Fq "hyprctl setcursor $theme 48" "$HOME/calls" || fail "a saved size wins over the size a terminal started with" "$(<"$HOME/calls")"
+pass "a saved size wins over the size a terminal started with"
 printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/hyprctl"
 : >"$HOME/calls"
 ! OMARCHY_THEME_HEADLESS=0 HYPRLAND_INSTANCE_SIGNATURE=stub DBUS_SESSION_BUS_ADDRESS=stub omarchy-cursors set Kite || fail "a failed live update is reported"

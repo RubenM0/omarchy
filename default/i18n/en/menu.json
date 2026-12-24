@@ -120,9 +120,6 @@
   "appearance.cursors": {
     "label": "Cursors"
   },
-  "appearance.icons": {
-    "label": "Icons"
-  },
   "appearance.cursor-size": {
     "label": "Cursor Size"
   },
@@ -140,6 +137,9 @@
   },
   "appearance.cursor-size.96": {
     "label": "96 px"
+  },
+  "appearance.icons": {
+    "label": "Icons"
   },
   "appearance.top-bar": {
     "label": "Menu Bar"

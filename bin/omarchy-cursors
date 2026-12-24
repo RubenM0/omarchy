@@ -90,15 +90,20 @@ def folder(name):
   if name != "adwaita":
     return (STOCK if (STOCK/name).is_dir() else USER) / name
 
+def cursor_size():
+  state = Path(os.getenv("XDG_STATE_HOME") or Path.home()/".local/state")
+  if (state/"omarchy/toggles/hypr/cursor-size.lua").is_file():
+    return subprocess.check_output(["omarchy-display-cursor-size"], text=True).strip()
+  size = os.getenv("XCURSOR_SIZE", "")
+  return size if re.fullmatch("[1-9][0-9]{0,2}", size) else "24"
+
 # Tell the running session. One client failing doesn't keep the rest from hearing.
 def apply(theme):
   if "1" in (os.getenv("OMARCHY_THEME_HEADLESS"), os.getenv("OMARCHY_THEME_OFFLINE")):
     return
   # The name reaches hyprctl eval and the environment, so keep it plain.
   require(THEME.fullmatch(theme), "Invalid cursor theme name")
-  size = os.getenv("XCURSOR_SIZE", "")
-  if not re.fullmatch("[1-9][0-9]{0,2}", size):
-    size = "24"
+  size = cursor_size()
   cursor = {"XCURSOR_THEME": theme, "XCURSOR_SIZE": size, "HYPRCURSOR_THEME": theme, "HYPRCURSOR_SIZE": size}
   failed = []
 

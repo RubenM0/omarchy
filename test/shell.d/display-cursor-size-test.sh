@@ -13,13 +13,13 @@ log="$tmpdir/commands.log"
 toggles_dir="$home_dir/.local/state/omarchy/toggles/hypr"
 mkdir -p "$stub_dir" "$home_dir"
 
-for command in hyprctl gsettings omarchy-restart-shell; do
+for command in hyprctl gsettings omarchy-restart-shell dbus-update-activation-environment flatpak; do
   printf '#!/bin/bash\nprintf "%%s\\n" "%s $*" >>"%s"\n' "$command" "$log" >"$stub_dir/$command"
 done
 chmod +x "$stub_dir"/*
 
 cursor_size() {
-  HOME="$home_dir" HYPRLAND_INSTANCE_SIGNATURE="${signature-test}" PATH="$stub_dir:$ROOT/bin:$PATH" omarchy-display-cursor-size "$@"
+  HOME="$home_dir" HYPRLAND_INSTANCE_SIGNATURE="${signature-test}" DBUS_SESSION_BUS_ADDRESS=stub DISPLAY="" PATH="$stub_dir:$ROOT/bin:$PATH" omarchy-display-cursor-size "$@"
 }
 
 [[ $(cursor_size) == "24" ]] || fail "the cursor starts out at Omarchy's size"
@@ -77,3 +77,22 @@ signature="" cursor_size 64
 [[ $(signature="" cursor_size) == "64" ]] || fail "a size set outside the session is saved"
 ! grep -q hyprctl "$log" || fail "a size set outside the session leaves Hyprland alone" "$(<"$log")"
 pass "a size set outside the session waits for the next login"
+
+mkdir -p "$home_dir/.local/state/omarchy/current"
+echo adwaita >"$home_dir/.local/state/omarchy/current/cursors.name"
+: >"$log"
+cursor_size 32
+grep -Fxq 'hyprctl setcursor Adwaita 32' "$log" || fail "a picked cursor is applied at the new size" "$(<"$log")"
+grep -Fq -- '--env=XCURSOR_SIZE=32' "$log" || fail "Flatpak apps get the new cursor size" "$(<"$log")"
+pass "a picked cursor is applied everywhere at the new size"
+
+cursor_size reset
+grep -Fxq 'hyprctl setcursor Adwaita 24' "$log" || fail "reset applies to a picked cursor" "$(<"$log")"
+pass "reset applies to a picked cursor"
+
+printf '#!/bin/bash\nexit 1\n' >"$stub_dir/hyprctl"
+if cursor_size 64 2>/dev/null; then
+  fail "a failed live change is reported"
+fi
+[[ $(cursor_size) == "64" ]] || fail "a failed live change keeps the size for the next login"
+pass "a failed live change is reported and keeps the size for the next login"
