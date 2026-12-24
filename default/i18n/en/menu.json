@@ -117,6 +117,9 @@
   "appearance.font": {
     "label": "Font"
   },
+  "appearance.cursors": {
+    "label": "Cursors"
+  },
   "appearance.icons": {
     "label": "Icons"
   },
@@ -825,6 +828,9 @@
   "install.style.background": {
     "label": "Background"
   },
+  "install.style.cursors": {
+    "label": "Cursors"
+  },
   "install.style.icons": {
     "label": "Icons"
   },
@@ -991,25 +997,25 @@
     "label": "Kitty"
   },
   "install.ai.desktop.amp": {
-    "label": "Amp Desktop"
+    "label": "Amp"
   },
   "install.ai.desktop.antigravity": {
-    "label": "Antigravity Desktop"
+    "label": "Antigravity"
   },
   "install.ai.desktop.chatgpt": {
-    "label": "ChatGPT Desktop"
+    "label": "ChatGPT"
   },
   "install.ai.desktop.claude": {
-    "label": "Claude Desktop"
+    "label": "Claude"
   },
   "install.ai.desktop.grok-bot": {
     "label": "Grok Bot"
   },
   "install.ai.desktop.herdr": {
-    "label": "Herdr Desktop"
+    "label": "Herdr"
   },
   "install.ai.desktop.hermes": {
-    "label": "Hermes Desktop"
+    "label": "Hermes"
   },
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
@@ -1096,7 +1102,7 @@
     "label": "OpenClaw"
   },
   "install.ai.desktop.opencode": {
-    "label": "OpenCode Desktop"
+    "label": "OpenCode"
   },
   "install.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1246,6 +1252,9 @@
   "remove.theme": {
     "label": "Theme"
   },
+  "remove.cursors": {
+    "label": "Cursors"
+  },
   "remove.icons": {
     "label": "Icons"
   },
@@ -1286,7 +1295,7 @@
     "label": "Sudoless Docker"
   },
   "remove.ai.desktop.hermes": {
-    "label": "Hermes Desktop"
+    "label": "Hermes"
   },
   "remove.browser.chromium": {
     "label": "Chromium"
@@ -1325,16 +1334,16 @@
     "label": "Microsoft"
   },
   "remove.ai.desktop.amp": {
-    "label": "Amp Desktop"
+    "label": "Amp"
   },
   "remove.ai.desktop.antigravity": {
-    "label": "Antigravity Desktop"
+    "label": "Antigravity"
   },
   "remove.ai.desktop.chatgpt": {
-    "label": "ChatGPT Desktop"
+    "label": "ChatGPT"
   },
   "remove.ai.desktop.claude": {
-    "label": "Claude Desktop"
+    "label": "Claude"
   },
   "remove.dictation.hex": {
     "label": "Hex"
@@ -1433,7 +1442,7 @@
     "label": "OpenClaw"
   },
   "remove.ai.desktop.opencode": {
-    "label": "OpenCode Desktop"
+    "label": "OpenCode"
   },
   "remove.ai.desktop.perplexity": {
     "label": "Perplexity"
