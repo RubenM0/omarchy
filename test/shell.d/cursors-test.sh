@@ -162,3 +162,19 @@ printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/hyprctl"
 ! OMARCHY_THEME_HEADLESS=0 HYPRLAND_INSTANCE_SIGNATURE=stub DBUS_SESSION_BUS_ADDRESS=stub omarchy-cursors set Kite || fail "a failed live update is reported"
 grep -q "cursor-theme $(<"$state/cursors.theme")" "$HOME/calls" || fail "one failing client doesn't stop the rest"
 pass "live settings and newly launched apps get the rendered cursor"
+
+printf '#!/bin/bash\necho reload >>"$HOME/calls"\n' >"$tmp/bin/omarchy-restart-hyprctl"
+chmod +x "$tmp/bin/omarchy-restart-hyprctl"
+speed="$HOME/.local/state/omarchy/toggles/hypr/pointer-speed.lua"
+: >"$HOME/calls"
+[[ $(omarchy-cursors speed) == 0 ]] || fail "the speed starts at 0"
+omarchy-cursors speed -0.50
+[[ $(omarchy-cursors speed) == "-0.5" && $(<"$speed") == "hl.config({ input = { sensitivity = -0.5 } })" ]] || fail "a speed is saved for Hyprland"
+[[ $(<"$HOME/calls") == "reload" ]] || fail "a new speed applies now"
+for value in 1.01 -2 nan 1e-1 fast '1 } }) os.exit()' $'0.5\n1'; do
+  ! omarchy-cursors speed "$value" 2>/dev/null || fail "speed '$value' is refused"
+done
+[[ $(omarchy-cursors speed) == "-0.5" && $(<"$HOME/calls") == "reload" ]] || fail "a refused speed changes nothing"
+omarchy-cursors speed 0
+[[ ! -e $speed && $(omarchy-cursors speed) == 0 && $(wc -l <"$HOME/calls") == 2 ]] || fail "0 hands the speed back to input.lua"
+pass "the pointer speed is saved, checked and handed back"

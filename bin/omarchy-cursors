@@ -4,9 +4,10 @@
 # omarchy:subcommand=list [--user] — List available cursor sets, or only your own
 # omarchy:subcommand=current [--id] — Show the current cursor set
 # omarchy:subcommand=set <name> — Apply a cursor set
+# omarchy:subcommand=speed [-1..1] — Show or set the pointer speed
 # omarchy:subcommand=install [git-repo-url] — Install a cursor set from a git repository
 # omarchy:subcommand=remove [name] — Remove a cursor set of your own
-# omarchy:examples=omarchy cursors set Kite | omarchy cursors install https://github.com/example/omarchy-example-cursors.git
+# omarchy:examples=omarchy cursors set Kite | omarchy cursors speed 0.25 | omarchy cursors install https://github.com/example/omarchy-example-cursors.git
 
 # The menu also uses `switcher`, and omarchy-theme-set-cursors uses `refresh`.
 # One lock covers the selection, rendering, publication and live handoff.
@@ -27,6 +28,7 @@ from render import CURRENT, HOME, ICONS, INVALID, STOCK, USER, palette, preview,
 
 CHOICE = CURRENT / "cursors.name"
 ACTIVE = CURRENT / "cursors.theme"
+SPEED = HOME / ".local/state/omarchy/toggles/hypr/pointer-speed.lua"
 # Where libXcursor and Hyprland look for cursor themes, first match wins.
 ROOTS = (ICONS, HOME/".icons", Path("/usr/local/share/icons"), Path("/usr/share/icons"))
 # Installed theme names reach hyprctl, Lua and the environment: keep them plain.
@@ -82,7 +84,8 @@ def find(arg, names):
   return names[key(arg)]
 
 def write(path, value):
-  with tempfile.NamedTemporaryFile(dir=CURRENT, mode="w", delete=False) as f:
+  path.parent.mkdir(parents=True, exist_ok=True)
+  with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as f:
     f.write(value+"\n")
   os.replace(f.name, path)
 
@@ -147,6 +150,20 @@ def pick(name, theme=None):
   theme = theme or resolve(name)
   write(CHOICE, name)
   publish(theme)
+
+def speed():
+  saved = SPEED.read_text() if SPEED.is_file() else ""
+  match = re.search("sensitivity = (-?[0-9.]+)", saved)
+  return match[1] if match else "0"
+
+def set_speed(text):
+  require(re.fullmatch(r"-?(0?\.[0-9]{1,2}|[01](\.[0-9]{1,2})?)", text) and -1 <= float(text) <= 1,
+          "The speed must be a number from -1 to 1, with up to two decimals")
+  if float(text):
+    write(SPEED, "hl.config({ input = { sensitivity = %g } })" % float(text))
+  else:
+    SPEED.unlink(missing_ok=True)
+  subprocess.run(["omarchy-restart-hyprctl"])
 
 def switcher():
   cache = Path(os.getenv("XDG_CACHE_HOME") or Path.home()/".cache") / "omarchy/cursors-selector"
@@ -238,7 +255,7 @@ def ask_remove():
   return ask("omarchy-menu-select", ask(*"omarchy-i18n cursors.removeExtraTitle".split()), *names, "--", "--width", "520", "--maxheight", "520")
 
 def main(action, arg=""):
-  require(action in ("list", "current", "set", "install", "remove", "switcher", "refresh"), f"Unknown command: {action}")
+  require(action in ("list", "current", "set", "speed", "install", "remove", "switcher", "refresh"), f"Unknown command: {action}")
   if not arg and action in ("install", "remove"):
     arg = ask_url() if action == "install" else ask_remove()
     if not arg:
@@ -249,6 +266,11 @@ def main(action, arg=""):
       print(label(name))
   elif action == "current":
     print(current() if arg == "--id" else label(current()))
+  elif action == "speed" and not arg:
+    print(speed())
+  elif action == "speed":
+    with lock():
+      set_speed(arg)
   elif action == "switcher":
     switcher()
   elif action == "install":
@@ -268,7 +290,7 @@ def main(action, arg=""):
           pick("kite")
 
 try:
-  require(2 <= len(sys.argv) <= 3, "Usage: omarchy cursors list|current|set|install|remove [name]")
+  require(2 <= len(sys.argv) <= 3, "Usage: omarchy cursors list|current|set|speed|install|remove [name]")
   main(*sys.argv[1:])
 except INVALID as e:
   sys.exit(f"omarchy cursors: {e}")

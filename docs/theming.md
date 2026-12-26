@@ -406,6 +406,8 @@ The icon theme lives in the config rather than the theme, so `omarchy-theme-set-
 
 XCursor themes installed by packages or by hand (`~/.local/share/icons`, `~/.icons`, `/usr/local/share/icons`, `/usr/share/icons`, first match wins) are listed too, by directory name, and published under that name without recoloring. Only plain names (`[A-Za-z0-9][A-Za-z0-9._+-]`, up to 100 characters) are offered, because the name reaches `hyprctl eval`, the Lua session environment and child environments. A name that matches an Omarchy set, `default` and Omarchy's own renders are skipped. Their previews come from their own XCursor files, read with size and bounds limits. If the theme is uninstalled later, the next refresh falls back to Adwaita and keeps the pick.
 
+`omarchy cursors speed <-1..1>` saves Hyprland's `sensitivity` as the toggle `~/.local/state/omarchy/toggles/hypr/pointer-speed.lua` and reloads Hyprland. Toggles load after `hypr/input.lua`, so the speed wins over the one there. A device with its own `sensitivity` keeps it. 0 removes the toggle, so `input.lua` applies again.
+
 ### Drawing a set
 
 Start with Kite. The original artwork for Kite and Arcade lives in their SVG templates, released under this repository's MIT license. Each set has a flat `cursors.toml`. Keys are the standard cursor names in `default/cursors/render.py`. Coordinates are zero-based on a 24 × 24 canvas. A static shape gives its hotspot. An animation adds its frame duration in milliseconds and frame count.

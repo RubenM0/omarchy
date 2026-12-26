@@ -145,6 +145,37 @@
   "appearance.cursors.choose": {
     "label": "Choose"
   },
+  "appearance.cursors.speed": {
+    "label": "Speed",
+    "title": "Pointer Speed"
+  },
+  "appearance.cursors.speed.slowest": {
+    "label": "-1 (slowest)"
+  },
+  "appearance.cursors.speed.slower3": {
+    "label": "-0.75"
+  },
+  "appearance.cursors.speed.slower2": {
+    "label": "-0.5"
+  },
+  "appearance.cursors.speed.slower1": {
+    "label": "-0.25"
+  },
+  "appearance.cursors.speed.default": {
+    "label": "Default"
+  },
+  "appearance.cursors.speed.faster1": {
+    "label": "0.25"
+  },
+  "appearance.cursors.speed.faster2": {
+    "label": "0.5"
+  },
+  "appearance.cursors.speed.faster3": {
+    "label": "0.75"
+  },
+  "appearance.cursors.speed.fastest": {
+    "label": "1 (fastest)"
+  },
   "appearance.cursors.install": {
     "label": "Install"
   },

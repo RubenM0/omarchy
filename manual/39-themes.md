@@ -14,6 +14,8 @@ Open _Appearance > Cursors > Choose_ to preview the sets in your current colors.
 
 Cursor themes you install yourself, from a package or into `~/.local/share/icons`, show up in the same picker with their own preview. They keep their own colors.
 
+Change how fast the pointer moves under _Appearance > Cursors > Speed_, or run `omarchy cursors speed 0.25` with any number from -1 to 1. It covers the mouse and the trackpad, and wins over the `sensitivity` in your [input settings](35-keyboard-mouse-trackpad.md). _Default_ goes back to those.
+
 You can also run `omarchy cursors list`, `omarchy cursors current` and `omarchy cursors set Kite`. Install a set from a Git repository under _Appearance > Cursors > Install_ or with `omarchy cursors install <git-url>`. To remove one, use _Appearance > Cursors > Remove_ or `omarchy cursors remove <name>`. Removing the active set brings back Kite.
 
 The desktop pointer changes immediately. If a window still shows the previous pointer, quit and reopen the app from the launcher. Qt, Electron, XWayland and Flatpak apps can keep the cursor they loaded at startup. A terminal you already had open can pass the previous choice on to its children.

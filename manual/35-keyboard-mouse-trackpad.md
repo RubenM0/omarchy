@@ -41,6 +41,8 @@ hl.config({
 o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
 ```
 
+To change only the pointer speed, you can also pick one under _Appearance > Cursors > Speed_. It wins over `sensitivity` here until you pick _Default_.
+
 You can [see all the input options](https://wiki.hypr.land/Configuring/Basics/Variables/#input) on the Hyprland wiki.
 
 ### The compose key
